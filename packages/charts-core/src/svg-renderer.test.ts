@@ -7,6 +7,17 @@ import { withSvgRenderChildren } from './svg-render-context-internal'
 import type { ChartScene } from './types'
 
 describe('SVG scene renderer', () => {
+  it('uses presentation attributes instead of an inline root style', () => {
+    const markup = renderChartSvg(testScene(), { ariaLabel: 'Chart' })
+    const svg = new DOMParser()
+      .parseFromString(markup, 'image/svg+xml')
+      .documentElement
+
+    expect(svg.hasAttribute('style')).toBe(false)
+    expect(svg.getAttribute('display')).toBe('block')
+    expect(svg.getAttribute('overflow')).toBe('visible')
+  })
+
   it('replaces XML-invalid characters while escaping markup', () => {
     const invalidCharacters = [
       '\u0000',
